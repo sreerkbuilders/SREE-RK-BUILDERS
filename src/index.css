@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7a0c0c;
+  --color-maroon-dark: #4a0707;
+  --color-gold: #f2c45a;
+  --color-cream: #fdf5e8;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Mulish", system-ui, sans-serif;
+}
+
+body { @apply bg-cream font-body text-maroon-dark antialiased; }
+h1, h2, h3 { @apply font-display; }
+:focus-visible { outline: 3px solid #e0a526; outline-offset: 3px; }
+
+/* Opening animation: the logo rises like a building, then the quote appears */
+.splash { animation: splash-out .6s ease 3.2s forwards; }
+.splash-logo { animation: rise 1.6s cubic-bezier(.2,.7,.2,1) both, glow 1.4s ease 1.5s; }
+.splash-line { animation: line 1s ease 1.4s both; }
+.splash-quote { animation: fade .9s ease 1.9s both; }
+
+@keyframes rise { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); } to { clip-path: inset(0); transform: none; } }
+@keyframes glow { 50% { filter: drop-shadow(0 0 28px #f2b632); } }
+@keyframes line { from { transform: scaleX(0); } }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo, .splash-line, .splash-quote { animation: none; }
+}
+
+html { scroll-behavior: smooth; }
