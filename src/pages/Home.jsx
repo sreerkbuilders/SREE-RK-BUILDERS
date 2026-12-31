@@ -28,7 +28,7 @@ function Director() {
   const box = 'mx-auto aspect-4/5 w-full max-w-xs rounded-t-full border-4 border-gold'
   return missing
     ? <div className={`${box} grid place-items-center bg-maroon font-display text-6xl text-gold`}>R</div>
-    : <img src="/public/founder.png" alt="P. Ravichandran, Director of Sree RK Builders" onError={() => setMissing(true)} className={`${box} object-cover`} />
+    : <img src="founder.png" alt="P. Ravichandran, Director of Sree RK Builders" onError={() => setMissing(true)} className={`${box} object-cover`} />
 }
 
 const wrap = 'mx-auto max-w-7xl scroll-mt-20 px-4 py-16'
@@ -51,7 +51,7 @@ export default function Home() {
   return (
     <>
       <section id="home" className="scroll-mt-20 bg-maroon-dark bg-cover bg-center text-cream"
-        style={{ backgroundImage: "linear-gradient(90deg, rgba(74,7,7,.95), rgba(74,7,7,.4)), url('/public/hero.png')" }}>
+        style={{ backgroundImage: "linear-gradient(90deg, rgba(74,7,7,.95), rgba(74,7,7,.4)), url('hero.png')" }}>
         <div className="mx-auto flex min-h-[75svh] max-w-7xl flex-col justify-center px-4 py-16">
           <h1 className="max-w-3xl text-4xl leading-tight text-gold sm:text-6xl">Where Dreams Become Landmarks.</h1>
           <p className="mt-5 max-w-xl text-lg">Sree RK Builders: building construction in Palayamkottai and Tirunelveli.</p>
